@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold American</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #c9a227;
+            --gold-light: #d4af37;
+            --gold-dark: #b8942a;
+            --cream: #faf8f5;
+            --cream-dark: #f5f0e8;
+            --charcoal: #2c2c2c;
+            --charcoal-light: #4a4a4a;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--cream);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+            /* Allow pure scrolling */
+            position: relative;
+            padding-bottom: 40px;
+        }
+
+        /* Subtle background pattern */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(201, 162, 39, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(201, 162, 39, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+            position: fixed;
+            /* Keep background fixed while scrolling */
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+            z-index: 1;
+            padding-top: 60px;
+            /* Give some headroom */
+            width: 100%;
+            max-width: 1200px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        /* Logo / Brand */
+        .brand {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            /* Larger on desktop */
+            font-weight: 400;
+            letter-spacing: 0.35em;
+            color: var(--charcoal);
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .brand-name::before,
+        .brand-name::after {
+            content: '═';
+            color: var(--gold);
+            margin: 0 0.5em;
+            font-size: 0.8em;
+        }
+
+        /* Call Button */
+        .call-btn {
+            width: 120px;
+            /* Slightly smaller to fit better */
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow:
+                0 8px 32px rgba(201, 162, 39, 0.25),
+                0 2px 8px rgba(0, 0, 0, 0.08),
+                inset 0 2px 4px rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+            /* Prevent squishing */
+        }
+
+        /* ... hover/active states remain same ... */
+        .call-btn::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 162, 39, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .call-btn:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 16px 48px rgba(201, 162, 39, 0.35),
+                0 4px 16px rgba(0, 0, 0, 0.1),
+                inset 0 2px 4px rgba(255, 255, 255, 0.3);
+        }
+
+        .call-btn:hover::before {
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border-color: rgba(201, 162, 39, 0.2);
+        }
+
+        .call-btn:active {
+            transform: translateY(-2px);
+        }
+
+        .call-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* Phone Icon */
+        .call-icon {
+            width: 40px;
+            height: 40px;
+            fill: white;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        .call-btn:hover .call-icon {
+            transform: scale(1.05);
+        }
+
+        /* Active/Connected State */
+        .call-btn.active {
+            background: linear-gradient(145deg, #e85d5d 0%, #d64545 50%, #c03636 100%);
+            box-shadow:
+                0 8px 32px rgba(214, 69, 69, 0.3),
+                0 2px 8px rgba(0, 0, 0, 0.08),
+                inset 0 2px 4px rgba(255, 255, 255, 0.2);
+            animation: pulse-active 2s infinite;
+        }
+
+        .call-btn.active::before {
+            border-color: rgba(214, 69, 69, 0.3);
+        }
+
+        .call-btn.active:hover {
+            box-shadow:
+                0 16px 48px rgba(214, 69, 69, 0.4),
+                0 4px 16px rgba(0, 0, 0, 0.1),
+                inset 0 2px 4px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Connecting State */
+        .call-btn.connecting {
+            animation: pulse-connecting 1.5s infinite;
+        }
+
+        @keyframes pulse-connecting {
+
+            0%,
+            100% {
+                box-shadow:
+                    0 8px 32px rgba(201, 162, 39, 0.25),
+                    0 2px 8px rgba(0, 0, 0, 0.08),
+                    inset 0 2px 4px rgba(255, 255, 255, 0.3);
+            }
+
+            50% {
+                box-shadow:
+                    0 8px 48px rgba(201, 162, 39, 0.45),
+                    0 2px 8px rgba(0, 0, 0, 0.08),
+                    inset 0 2px 4px rgba(255, 255, 255, 0.3);
+            }
+        }
+
+        @keyframes pulse-active {
+
+            0%,
+            100% {
+                box-shadow:
+                    0 8px 32px rgba(214, 69, 69, 0.3),
+                    0 2px 8px rgba(0, 0, 0, 0.08),
+                    inset 0 2px 4px rgba(255, 255, 255, 0.2);
+            }
+
+            50% {
+                box-shadow:
+                    0 8px 48px rgba(214, 69, 69, 0.5),
+                    0 2px 8px rgba(0, 0, 0, 0.08),
+                    inset 0 2px 4px rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        /* Sound Wave Animation */
+        .sound-waves {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .call-btn.active .sound-waves {
+            opacity: 1;
+        }
+
+        .wave {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 120px;
+            /* Match button size */
+            height: 120px;
+            margin: -60px 0 0 -60px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: wave-expand 2s infinite ease-out;
+        }
+
+        .wave:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .wave:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        @keyframes wave-expand {
+            0% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1.6);
+                opacity: 0;
+            }
+        }
+
+        /* Status hint */
+        .status-hint {
+            font-size: 0.9rem;
+            /* slightly larger for readability */
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            color: var(--charcoal-light);
+            text-transform: uppercase;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            height: 24px;
+            text-align: center;
+        }
+
+        .status-hint.visible {
+            opacity: 0.7;
+        }
+
+        /* Error toast */
+        .error-toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--charcoal);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .error-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .brand-name {
+                font-size: 1.5rem;
+            }
+
+            .call-btn {
+                width: 100px;
+                height: 100px;
+            }
+
+            .wave {
+                width: 100px;
+                height: 100px;
+                margin: -50px 0 0 -50px;
+            }
+
+            .container {
+                gap: 24px;
+                padding-top: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="brand">
+            <div class="brand-name">Gold American</div>
+        </div>
+
+        <button id="callBtn" class="call-btn">
+            <svg class="call-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z" />
+            </svg>
+            <div class="sound-waves">
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+            </div>
+        </button>
+
+        <div id="statusHint" class="status-hint"></div>
+    </div>
+
+    <!-- Product Grid Container (Hidden by default) -->
+    <div id="productGrid" class="product-grid hidden">
+        <!-- Products will be injected here -->
+    </div>
+
+    <!-- Error Toast -->
+    <div id="errorToast" class="error-toast"></div>
+
+    <!-- Product Details Modal -->
+    <div id="productModal" class="product-modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeProductModal()">&times;</button>
+            <div id="modalBody" class="modal-body">
+                <!-- Product details will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Product Grid Styles */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 32px;
+            width: 100%;
+            max-width: 1200px;
+            padding: 40px 20px 80px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+            margin: 0 auto;
+        }
+
+        .product-grid.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-grid.hidden {
+            display: none;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(201, 162, 39, 0.15);
+            background: white;
+            border-color: rgba(201, 162, 39, 0.2);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-image-container {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-grow: 1;
+        }
+
+        .product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--charcoal);
+            font-weight: 500;
+            line-height: 1.25;
+            letter-spacing: 0.02em;
+        }
+
+        .product-price {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--gold-dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .regular-price {
+            text-decoration: line-through;
+            color: #b0b0b0;
+            font-size: 0.85em;
+            font-weight: 400;
+            margin-right: 8px;
+        }
+
+        .view-btn {
+            margin-top: auto;
+            background: var(--charcoal);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .view-btn:hover {
+            background: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(201, 162, 39, 0.2);
+        }
+
+        @media (max-width: 480px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+                padding: 20px 16px 60px;
+                gap: 20px;
+            }
+
+            .product-name {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* Product Details Modal */
+        .product-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-modal:not(.hidden) {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-backdrop {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(44, 44, 44, 0.85);
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            position: relative;
+            background: var(--cream);
+            border-radius: 16px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            border: 1px solid rgba(201, 162, 39, 0.2);
+        }
+
+        .product-modal:not(.hidden) .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: rgba(44, 44, 44, 0.1);
+            color: var(--charcoal);
+            font-size: 28px;
+            cursor: pointer;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+            line-height: 1;
+            padding: 0;
+        }
+
+        .modal-close:hover {
+            background: var(--gold);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 40px 32px 32px;
+        }
+
+        .modal-product-images {
+            width: 100%;
+            margin-bottom: 24px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .modal-product-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .modal-product-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--charcoal);
+            margin-bottom: 16px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        .modal-product-price {
+            font-size: 1.4rem;
+            color: var(--gold-dark);
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.05em;
+        }
+
+        .modal-product-price .regular-price {
+            text-decoration: line-through;
+            color: #b0b0b0;
+            font-size: 0.85em;
+            font-weight: 400;
+            margin-right: 8px;
+        }
+
+        .modal-product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .modal-info-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: var(--charcoal-light);
+        }
+
+        .modal-info-label {
+            font-weight: 600;
+            color: var(--charcoal);
+            min-width: 100px;
+        }
+
+        .modal-stock-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .modal-stock-badge.instock {
+            background: rgba(34, 197, 94, 0.1);
+            color: #16a34a;
+        }
+
+        .modal-stock-badge.outofstock {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+        }
+
+        .modal-product-description {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(201, 162, 39, 0.2);
+        }
+
+        .modal-description-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--charcoal);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .modal-description-text {
+            color: var(--charcoal-light);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .modal-description-text p {
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                width: 95%;
+                max-height: 90vh;
+            }
+
+            .modal-body {
+                padding: 32px 20px 20px;
+            }
+
+            .modal-product-title {
+                font-size: 1.5rem;
+            }
+
+            .modal-product-price {
+                font-size: 1.2rem;
+            }
+
+            .modal-info-label {
+                min-width: 80px;
+            }
+        }
+    </style>
+
+    <script type="module">
+        import { VoiceAgentClient } from './voice-agent.js';
+
+        const callBtn = document.getElementById('callBtn');
+        const statusHint = document.getElementById('statusHint');
+        const errorToast = document.getElementById('errorToast');
+        const productGrid = document.getElementById('productGrid');
+
+        let client = null;
+        let isConnected = false;
+        let isConnecting = false;
+        let ringAudio = null;
+        let ringStopTimer = null;
+
+        // --- New Product Fetching Logic ---
+        async function fetchAndRenderProducts(params = {}) {
+            try {
+                const {
+                    search_query = null,
+                    price_min = null,
+                    price_max = null,
+                    page = 1,
+                    per_page = 20
+                } = params;
+
+                // Build query parameters
+                const queryParams = new URLSearchParams();
+                queryParams.append('per_page', per_page);
+                queryParams.append('page', page);
+
+                if (search_query) queryParams.append('search', search_query);
+                if (price_min) queryParams.append('price_min', price_min);
+                if (price_max) queryParams.append('price_max', price_max);
+
+                const url = `/api/products?${queryParams.toString()}`;
+                console.log('Fetching products:', url);
+
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Failed to fetch products');
+
+                const data = await response.json();
+                const products = data.products || [];
+                const pagination = data.pagination || {};
+
+                renderProducts(products, pagination);
+
+                // Show grid with animation
+                productGrid.classList.remove('hidden');
+                // Allow reflow
+                void productGrid.offsetWidth;
+                productGrid.classList.add('visible');
+
+                // Scroll into view if needed
+                productGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                return {
+                    success: true,
+                    count: products.length,
+                    total: pagination.total_products || products.length,
+                    current_page: pagination.current_page || page,
+                    total_pages: pagination.total_pages || 1
+                };
+            } catch (error) {
+                console.error("Error showing products:", error);
+                showError("Could not load products.");
+                return { success: false, error: error.message };
+            }
+        }
+
+        function renderProducts(products, pagination = {}) {
+            if (products.length === 0) {
+                productGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--charcoal);">No products found matching your search.</div>';
+                return;
+            }
+
+            let paginationInfo = '';
+            if (pagination.total_products) {
+                paginationInfo = `
+                    <div style="grid-column: 1/-1; text-align: center; color: var(--charcoal-light); font-size: 0.9rem; letter-spacing: 0.05em; margin-bottom: 10px;">
+                        Showing ${products.length} of ${pagination.total_products} products ${pagination.total_pages > 1 ? `(Page ${pagination.current_page} of ${pagination.total_pages})` : ''}
+                    </div>
+                `;
+            }
+
+            const productCards = products.map(product => {
+                const imageSrc = product.images[0]?.src || 'https://via.placeholder.com/300x300?text=No+Image';
+                const imageAlt = product.images[0]?.alt || product.name;
+
+                // Format price
+                const priceHtml = product.sale_price
+                    ? `<span class="regular-price">$${product.regular_price}</span>$${product.sale_price}`
+                    : `$${product.price}`;
+
+                return `
+                    <div class="product-card" data-product-id="${product.id}">
+                        <div class="product-image-container">
+                            <img src="${imageSrc}" alt="${imageAlt}" class="product-image" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">${product.name}</h3>
+                            <div class="product-price">${priceHtml}</div>
+                        </div>
+                        <button class="view-btn" onclick="viewProductDetails(${product.id})">View Details</button>
+                    </div>
+                `;
+            }).join('');
+
+            productGrid.innerHTML = paginationInfo + productCards;
+        }
+
+        // Fetch detailed product information
+        async function fetchProductDetails(productId) {
+            try {
+                const response = await fetch(`/api/product-details/${productId}`);
+                if (!response.ok) {
+                    if (response.status === 404) {
+                        return { success: false, error: "Product not found" };
+                    }
+                    throw new Error('Failed to fetch product details');
+                }
+                const product = await response.json();
+                return {
+                    success: true,
+                    product: {
+                        id: product.id,
+                        name: product.name,
+                        description: product.description,
+                        short_description: product.short_description,
+                        price: product.price,
+                        regular_price: product.regular_price,
+                        sale_price: product.sale_price,
+                        stock_status: product.stock_status,
+                        categories: product.categories.map(c => c.name).join(', '),
+                        attributes: product.attributes,
+                        images: product.images || []
+                    }
+                };
+            } catch (error) {
+                console.error("Error fetching product details:", error);
+                return { success: false, error: error.message };
+            }
+        }
+
+        // View product details (called from UI)
+        window.viewProductDetails = async function (productId) {
+            console.log('Viewing product details:', productId);
+            const result = await fetchProductDetails(productId);
+            if (result.success) {
+                showProductModal(result.product);
+            } else {
+                showError('Could not load product details');
+            }
+        };
+
+        // Show product modal
+        function showProductModal(product) {
+            const modal = document.getElementById('productModal');
+            const modalBody = document.getElementById('modalBody');
+
+            // Strip HTML tags from description  for cleaner display
+            const stripHtml = (html) => {
+                const tmp = document.createElement('div');
+                tmp.innerHTML = html;
+                return tmp.textContent || tmp.innerText || '';
+            };
+
+            // Format price
+            const priceHtml = product.sale_price
+                ? `<span class="regular-price">$${product.regular_price}</span>$${product.sale_price}`
+                : `$${product.price}`;
+
+            // Format stock status
+            const stockClass = product.stock_status === 'instock' ? 'instock' : 'outofstock';
+            const stockText = product.stock_status === 'instock' ? 'In Stock' : 'Out of Stock';
+
+            // Get first image or placeholder
+            const imageHtml = product.images && product.images.length > 0
+                ? `<div class="modal-product-images">
+                    <img src="${product.images[0].src}" alt="${product.name}" class="modal-product-image">
+                   </div>`
+                : '';
+
+            // Build modal content
+            modalBody.innerHTML = `
+                ${imageHtml}
+                <h2 class="modal-product-title">${product.name}</h2>
+                <div class="modal-product-price">${priceHtml}</div>
+                <div class="modal-product-info">
+                    <div class="modal-info-row">
+                        <span class="modal-info-label">Availability:</span>
+                        <span class="modal-stock-badge ${stockClass}">${stockText}</span>
+                    </div>
+                    ${product.categories ? `
+                        <div class="modal-info-row">
+                            <span class="modal-info-label">Categories:</span>
+                            <span>${product.categories}</span>
+                        </div>
+                    ` : ''}
+                </div>
+                ${product.short_description || product.description ? `
+                    <div class="modal-product-description">
+                        <h3 class="modal-description-title">Description</h3>
+                        <div class="modal-description-text">
+                            ${stripHtml(product.short_description || product.description)}
+                        </div>
+                    </div>
+                ` : ''}
+            `;
+
+            // Show modal
+            modal.classList.remove('hidden');
+
+            // Close on backdrop click
+            const backdrop = modal.querySelector('.modal-backdrop');
+            backdrop.onclick = closeProductModal;
+        }
+
+        // Close product modal
+        window.closeProductModal = function () {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+        };
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProductModal();
+            }
+        });
+        // ----------------------------------
+
+        function stopRing() {
+            if (ringStopTimer) {
+                clearTimeout(ringStopTimer);
+                ringStopTimer = null;
+            }
+            if (!ringAudio) return;
+            try {
+                ringAudio.pause();
+                ringAudio.currentTime = 0;
+            } catch (e) {
+                // ignore
+            }
+        }
+
+        async function startRingFor7Seconds() {
+            stopRing();
+
+            ringAudio = new Audio('/internal_ring.mp3');
+            ringAudio.loop = true;
+            ringAudio.preload = 'auto';
+            ringAudio.volume = 0.8;
+
+            // Stop after 7 seconds no matter what
+            ringStopTimer = setTimeout(() => {
+                stopRing();
+            }, 7000);
+
+            // Autoplay is allowed here because connect() is called from a click.
+            try {
+                await ringAudio.play();
+            } catch (e) {
+                // Browser may block autoplay in some cases; ignore gracefully.
+            }
+        }
+
+        function showStatus(text) {
+            statusHint.textContent = text;
+            statusHint.classList.add('visible');
+        }
+
+        function hideStatus() {
+            statusHint.classList.remove('visible');
+        }
+
+        function showError(message) {
+            errorToast.textContent = message;
+            errorToast.classList.add('show');
+            setTimeout(() => {
+                errorToast.classList.remove('show');
+            }, 4000);
+        }
+
+        function setButtonState(state) {
+            callBtn.classList.remove('active', 'connecting');
+            if (state === 'connecting') {
+                callBtn.classList.add('connecting');
+            } else if (state === 'active') {
+                callBtn.classList.add('active');
+            }
+        }
+
+        async function toggleCall() {
+            if (callBtn.disabled) return;
+
+            if (isConnected) {
+                await disconnect();
+            } else if (!isConnecting) {
+                await connect();
+            }
+        }
+
+        async function connect() {
+            if (isConnected || isConnecting) return;
+
+            isConnecting = true;
+            setButtonState('connecting');
+            showStatus('connecting');
+            callBtn.disabled = true;
+            await startRingFor7Seconds();
+
+            try {
+                const response = await fetch('/api/client-secret', {
+                    method: 'POST',
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || 'Connection failed');
+                }
+
+                const { clientSecret } = await response.json();
+
+                if (client) {
+                    await client.disconnect();
+                    client = null;
+                }
+
+                client = new VoiceAgentClient();
+
+                client.onStatusUpdate = (status) => {
+                    if (status === 'Ready to talk!') {
+                        stopRing();
+                        hideStatus();
+                        isConnected = true;
+                        isConnecting = false;
+                        callBtn.disabled = false;
+                        setButtonState('active');
+                    } else if (status === 'Disconnected') {
+                        stopRing();
+                        hideStatus();
+                        isConnected = false;
+                        isConnecting = false;
+                        callBtn.disabled = false;
+                        setButtonState('idle');
+                    }
+                };
+
+                // Handle Tool Calls from the Model
+                client.onToolCall = async (toolCall) => {
+                    console.log('Tool call received:', toolCall);
+
+                    if (toolCall.name === 'show_products') {
+                        try {
+                            const args = JSON.parse(toolCall.arguments);
+                            // Pass all parameters to the function
+                            const result = await fetchAndRenderProducts(args);
+                            return JSON.stringify(result);
+                        } catch (e) {
+                            return JSON.stringify({ error: e.message });
+                        }
+                    }
+
+                    if (toolCall.name === 'get_product_details') {
+                        try {
+                            const args = JSON.parse(toolCall.arguments);
+                            const result = await fetchProductDetails(args.product_id);
+                            return JSON.stringify(result);
+                        } catch (e) {
+                            return JSON.stringify({ error: e.message });
+                        }
+                    }
+
+                    return JSON.stringify({ error: 'Tool not found' });
+                };
+
+                client.onTranscript = (text, type) => {
+                    console.log(`[${type}]:`, text);
+                };
+
+                client.onError = (error) => {
+                    console.error('Client error:', error);
+                    stopRing();
+                    showError('Connection interrupted');
+                    hideStatus();
+                    callBtn.disabled = false;
+                    setButtonState('idle');
+                    isConnected = false;
+                    isConnecting = false;
+
+                    if (client) {
+                        client.disconnect().catch(e => console.error('Cleanup error:', e));
+                        client = null;
+                    }
+                };
+
+                await client.connect(clientSecret);
+
+            } catch (error) {
+                console.error('Connection error:', error);
+                stopRing();
+                showError('Unable to connect');
+                hideStatus();
+                callBtn.disabled = false;
+                setButtonState('idle');
+                isConnected = false;
+                isConnecting = false;
+
+                if (client) {
+                    await client.disconnect().catch(e => console.error('Cleanup error:', e));
+                    client = null;
+                }
+            }
+        }
+
+        async function disconnect() {
+            if (!client) return;
+
+            callBtn.disabled = true;
+            showStatus('ending');
+            stopRing();
+
+            try {
+                await client.disconnect();
+                client = null;
+
+                hideStatus();
+                isConnected = false;
+                isConnecting = false;
+                callBtn.disabled = false;
+                setButtonState('idle');
+            } catch (error) {
+                console.error('Disconnect error:', error);
+                isConnected = false;
+                isConnecting = false;
+                callBtn.disabled = false;
+                setButtonState('idle');
+                hideStatus();
+            }
+        }
+
+        window.addEventListener('beforeunload', () => {
+            if (client) client.disconnect();
+        });
+
+        callBtn.addEventListener('click', toggleCall);
+    </script>
+</body>
+
+</html>

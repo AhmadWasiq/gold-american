@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/api/products",
+      "destination": "/api/products.js"
+    },
+    {
+      "source": "/api/client-secret",
+      "destination": "/api/client-secret.js"
+    },
+    {
+      "source": "/api/image-proxy",
+      "destination": "/api/image-proxy.js"
+    }
+  ]
+}
